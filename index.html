@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MetroCAD police roleplay dispatch system" />
+  <title>MetroCAD — Public Safety CAD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">M</span><span>Metro<span>CAD</span></span></div>
+      <div class="agency-card"><div class="agency-badge">★</div><div><strong>Metro Police</strong><small>Roleplay Division</small></div><span class="online-dot"></span></div>
+      <nav>
+        <p class="nav-label">Operations</p>
+        <button class="nav-item active" data-view="overview">▦ <span>Overview</span><b>⌘1</b></button>
+        <button class="nav-item" data-view="calls">◉ <span>Active calls</span><i>8</i></button>
+        <button class="nav-item" data-view="units">♢ <span>Units</span><i class="blue">14</i></button>
+        <p class="nav-label">Records</p>
+        <button class="nav-item" data-view="people">◎ <span>People</span></button>
+        <button class="nav-item" data-view="vehicles">▱ <span>Vehicles</span></button>
+        <button class="nav-item" data-view="bolos">⚑ <span>BOLOs</span><i class="red">3</i></button>
+      </nav>
+      <div class="sidebar-bottom"><button class="nav-item">⚙ <span>Settings</span></button><div class="user-card"><div class="avatar">JD</div><div><strong>Jordan Davis</strong><small>Dispatcher · 001</small></div><span>⋮</span></div></div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div class="breadcrumbs">Metro Police <span>/</span> <strong id="pageTitle">Overview</strong></div>
+        <div class="top-actions"><div class="clock"><span class="pulse"></span> Live <strong id="clock">12:48:09</strong></div><button class="icon-button">⌕</button><button class="icon-button">♢<em>3</em></button><div class="top-avatar">JD</div></div>
+      </header>
+
+      <div class="content">
+        <section class="page-heading"><div><p class="eyebrow">Tuesday, October 15, 2024</p><h1>Good afternoon, Jordan.</h1><p class="muted">Here’s what’s happening across the city right now.</p></div><button class="primary" id="newCall">＋ Create incident <span>⌄</span></button></section>
+
+        <section class="stats">
+          <article><div class="stat-icon amber">◉</div><div><small>Active calls</small><strong>08</strong><p><b>+2</b> since last hour</p></div><span class="spark amber-line">╱╲╱╱╲</span></article>
+          <article><div class="stat-icon blue">♢</div><div><small>Units available</small><strong>14</strong><p><b>72%</b> of total fleet</p></div><span class="spark blue-line">╲╱╱╲╱</span></article>
+          <article><div class="stat-icon red">⚑</div><div><small>Open BOLOs</small><strong>03</strong><p><b class="danger">1 high priority</b></p></div><span class="spark red-line">╱╱╲╱╲</span></article>
+          <article><div class="stat-icon green">◷</div><div><small>Avg. response time</small><strong>04:32</strong><p><b class="good">↓ 8.4%</b> this week</p></div><span class="spark green-line">╲╲╱╲╱</span></article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel calls-panel"><div class="panel-head"><div><h2>Active calls</h2><p>Live incidents requiring attention</p></div><button class="link-button" data-view="calls">View all →</button></div><div class="table-tools"><div class="search">⌕<input id="callSearch" placeholder="Search calls..." /></div><select id="priorityFilter"><option value="all">All priorities</option><option value="high">High priority</option><option value="medium">Medium priority</option></select></div><div class="call-list" id="callList"></div></article>
+          <article class="panel map-panel"><div class="panel-head"><div><h2>Unit activity</h2><p>Current city deployment</p></div><span class="live-label"><span class="pulse"></span> LIVE</span></div><div class="map"><div class="map-grid"></div><div class="road r1"></div><div class="road r2"></div><div class="road r3"></div><span class="map-label l1">DOWNTOWN</span><span class="map-label l2">RIVERSIDE</span><span class="map-label l3">INDUSTRIAL</span><div class="map-pin p1"></div><div class="map-pin p2"></div><div class="map-pin p3"></div><div class="map-pin p4"></div><div class="map-center">⌾</div></div><div class="map-footer"><span><i class="legend blue-dot"></i> Available <b>14</b></span><span><i class="legend amber-dot"></i> Busy <b>5</b></span><span><i class="legend red-dot"></i> Emergency <b>1</b></span></div></article>
+        </section>
+
+        <section class="lower-grid"><article class="panel"><div class="panel-head"><div><h2>Recent activity</h2><p>Latest updates from the department</p></div><button class="link-button">View log →</button></div><div class="activity"><div class="activity-icon blue">✓</div><div><strong>Unit 204 marked available</strong><p>Officer Miller · 2 minutes ago</p></div><span class="activity-tag">STATUS</span></div><div class="activity"><div class="activity-icon amber">!</div><div><strong>Traffic stop escalated to pursuit</strong><p>Unit 112 · 7 minutes ago</p></div><span class="activity-tag warning">UPDATE</span></div><div class="activity"><div class="activity-icon green">＋</div><div><strong>New officer joined the department</strong><p>Alex Romero · 14 minutes ago</p></div><span class="activity-tag">ADMIN</span></div></article><article class="panel"><div class="panel-head"><div><h2>Quick actions</h2><p>Common dispatcher tools</p></div></div><div class="quick-actions"><button id="quickCall">＋<strong>Create call</strong><small>Log a new incident</small></button><button>⌕<strong>Search records</strong><small>People, vehicles, plates</small></button><button>⚑<strong>New BOLO</strong><small>Broadcast alert</small></button><button>♢<strong>Manage units</strong><small>View department roster</small></button></div></article></section>
+      </div>
+    </main>
+  </div>
+  <div class="modal" id="modal"><div class="modal-box"><button class="close" id="closeModal">×</button><p class="eyebrow">Dispatch console</p><h2>Create incident</h2><label>Call type<select><option>Suspicious activity</option><option>Traffic collision</option><option>Robbery in progress</option><option>Medical emergency</option></select></label><label>Location<input placeholder="Enter location or intersection" /></label><label>Priority<select><option>Medium</option><option>High</option><option>Low</option></select></label><label>Details<textarea placeholder="Add call details..."></textarea></label><button class="primary full" id="submitCall">Create incident →</button></div></div>
+  <script src="script.js"></script>
+</body>
+</html>
